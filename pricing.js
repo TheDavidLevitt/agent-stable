@@ -4,13 +4,16 @@
 
 // API-list prices per 1M tokens. Update when prices change; runtime-scraped prices
 // (APA board / findings) are layered on top by the host app, not written here.
+// Optional `cacheRead` = $ per 1M cache-read (cache hit) tokens. Set it only where the
+// published price is NOT the usual 0.1 x `in`; consumers fall back to 0.1 x `in` without it.
 const MODEL_PRICES = {
-  // Anthropic first-party list prices (verified 2026-09-04; 5.x rows 2026-11-22 from the AA board).
-  'claude-fable-5-2':   { in: 8,  out: 40,  tier: 'fable' },
-  'claude-opus-5-5':    { in: 4,  out: 20,  tier: 'opus' },
-  'claude-sonnet-5-5':  { in: 2,  out: 10,  tier: 'sonnet' },
+  // Anthropic first-party list prices (verified 2026-09-04; 5.x rows 2026-11-22 from the AA board;
+  // cacheRead values 2026-11-29 from platform.claude.com/docs/en/about-claude/pricing).
+  'claude-fable-5-2':   { in: 8,  out: 40,  cacheRead: 0.20, tier: 'fable' },
+  'claude-opus-5-5':    { in: 4,  out: 20,  cacheRead: 0.20, tier: 'opus' },
+  'claude-sonnet-5-5':  { in: 2,  out: 10,  cacheRead: 0.10, tier: 'sonnet' },
   'claude-haiku-5-5':   { in: 0.10, out: 0.50, tier: 'haiku' },
-  'claude-fable-5-1':   { in: 10, out: 50,  tier: 'fable' },
+  'claude-fable-5-1':   { in: 10, out: 50,  cacheRead: 0.25, tier: 'fable' },
   'claude-fable-5':     { in: 10, out: 50,  tier: 'fable' },
   'claude-opus-5':      { in: 5,  out: 25,  tier: 'opus' },
   'claude-opus-4-8':    { in: 5,  out: 25,  tier: 'opus' },
