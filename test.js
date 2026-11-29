@@ -5,6 +5,8 @@ const { createMeter, createAdapters, createApa, createBoard, createTiers, pricin
 (async () => {
   // pricing
   assert(pricing.priceOf('claude-sonnet-5').out === 10, 'priceOf');
+  assert(pricing.priceOf('claude-fable-5-2').cacheRead === 0.20 && pricing.priceOf('claude-opus-5-5').cacheRead === 0.20 && pricing.priceOf('claude-sonnet-5-5').cacheRead === 0.10, 'published cache-read prices on 5.x rows');
+  assert(pricing.priceOf('claude-haiku-5-5').cacheRead === undefined, 'haiku 5.5 cache reads are the standard 0.1x: no override');
   assert(pricing.priceOf('claude-opus-5-20260401').in === 5, 'priceOf strips a snapshot suffix');
   assert(pricing.priceOf('claude-sonnet-5-1') === null || pricing.priceOf('claude-sonnet-5-1').in === 2, 'prefix match is longest-key');
   assert(pricing.costClass('glm-5-3-flash', 'nightly') === 'real', 'unknown ids are paid APIs, not subscription');
